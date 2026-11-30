@@ -1,20 +1,21 @@
-import dogs from "./dogs.json";
+import dogsData from "./dogs.json";
+import type { Dog } from "./DogType";
+import DogCard from "./DogCard";
 
-function Dogs() {
+const dogs: Dog[] = dogsData;
+
+function DogsPage() {
   return (
-    <div>
+    <div className="dogs-page">
       <h1>Dog Breeds</h1>
 
-      {dogs.map((dog) => (
-        <div key={dog.id}>
-          <h2>{dog.name}</h2>
-          <p>Weight: {dog.weightKg} kg</p>
-          <p>Price: {dog.pricePLN} PLN</p>
-          <p>{dog.description}</p>
-        </div>
-      ))}
+      <div className="dogs-list">
+        {dogs.map((dog) => (
+          <DogCard key={dog.id} dog={dog} />
+        ))}
+      </div>
     </div>
   );
 }
 
-export default Dogs;
+export default DogsPage;
